@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fee Payment</title>
+</head>
+<body>
+
+<script type="text/javascript">
+    // Prompt the user to enter the fee paid by the student
+    var feePaid = parseFloat(prompt("Enter the fee paid by the student (in Ksh):"));
+
+    // Check the fee range and display appropriate output
+    if (feePaid > 0 && feePaid < 50000) {
+        // Output the balance
+        var balance = 50000 - feePaid;
+        alert("Balance: " + balance + " Ksh");
+    } else if (feePaid === 50000) {
+        // Output "No balance"
+        alert("No balance");
+    } else if (feePaid > 50000) {
+        // Output the amount to be credited for the next semester
+        var creditAmount = feePaid - 50000;
+        alert("Amount to be credited for the next semester: " + creditAmount + " Ksh");
+    } else {
+        // Invalid input
+        alert("Invalid input");
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>First Script</title>
+    <script type="text/javascript">
+      var leapYears;
+      var count=0;
+      var currYear = 2013;
+      while (currYear <=2026)
+      {
+      if(currYear % 4===0)
+      {
+      document.write(currYear+"<p>"); 
+      count++;
+      } 
+        currYear++;
+      }
+
+      document.write("Total="+(count)); 
+    </script>
+
+</body>
+</html>

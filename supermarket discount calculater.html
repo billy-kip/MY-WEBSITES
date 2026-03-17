@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Supermarket Discount Calculator</title>
+    <script type="text/javascript">
+        // Get amount spent from user
+        var amount = parseFloat(prompt("Enter the amount spent (in Kshs):\nExample: 18500"));
+
+        // Check if input is valid
+        if (isNaN(amount) || amount < 0) {
+            alert("Please enter a valid non-negative number for the amount spent.");
+        } else {
+            var discountRate = 0;  // default - no discount
+
+            // Determine discount rate based on amount spent
+            if (amount >= 30000) {
+                discountRate = 0.25;  // 25%
+            }
+            else if (amount >= 25000) {
+                discountRate = 0.20;  // 20%
+            }
+            else if (amount >= 15000) {
+                discountRate = 0.15;  // 15%
+            }
+            else if (amount >= 10000) {
+                discountRate = 0.10;  // 10%
+            }
+            // Below 10000 → discountRate remains 0
+
+            // Calculate discount amount and net amount
+            var discountAmount = amount * discountRate;
+            var netAmount = amount - discountAmount;
+
+            // Format numbers nicely (2 decimal places)
+            var amountDisplay     = amount.toFixed(2);
+            var discountDisplay   = discountAmount.toFixed(2);
+            var netDisplay        = netAmount.toFixed(2);
+            var discountPercent   = (discountRate * 100).toFixed(0);
+
+            // Prepare message
+            var message = "Supermarket Discount Summary\n\n" +
+                          "Amount Spent:          Ksh " + amountDisplay + "\n";
+
+            if (discountRate > 0) {
+                message += "Discount Rate:         " + discountPercent + "%\n" +
+                           "Discount Amount:       Ksh " + discountDisplay + "\n";
+            } else {
+                message += "Discount Rate:         0% (below Ksh 10,000)\n";
+            }
+
+            message += "----------------------------------------\n" +
+                       "Net Amount to Pay:     Ksh " + netDisplay + "\n\n" +
+                       "Thank you for shopping with us!";
+
+            alert(message);
+        }
+    </script>
+</head>
+<body>
+</body>
+</html>

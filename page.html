@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>First Script</title>
+    <script type="text/javascript">
+        var x = parseInt(prompt("Enter value ONE"));
+        var y = parseInt(prompt("Enter value TWO"));
+        var ope = prompt("Select operation +, -, *, /, or %");
+
+        switch (ope) 
+        {
+            case '+':
+                alert("Sum of " + x + " and " + y + " = " + (x + y));
+                break;
+            case '-':
+                alert("Difference of " + x + " and " + y + " = " + (x - y));
+                break;
+            case '*':
+                alert("Product of " + x + " and " + y + " = " + (x * y));
+                break;
+            case '/':
+                alert("Division of " + x + " and " + y + " = " + (x / y).toFixed(2)); // Displaying with 2 decimal places
+                break;
+            case '%':
+                alert("Modulus of " + x + " and " + y + " = " + (x % y));
+                break;
+            default:
+                alert("Not Valid");
+        }
+    </script>
+</head>
+<body>
+</body>
+</html>
